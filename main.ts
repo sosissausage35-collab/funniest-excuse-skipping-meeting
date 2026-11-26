@@ -9,15 +9,19 @@ const LINE: string =
   "Sorry, I can't make the meeting — my calendar says I'm free, but my soul has a prior commitment to staring out the window.";
 
 // Validation gate: exactly one line, 1–200 characters, non-empty.
-if (LINE.length === 0) {
-  throw new Error("LINE must not be empty.");
+function validateLine(line: string): void {
+  if (line.length === 0) {
+    throw new Error("LINE must not be empty.");
+  }
+  if (line.length > 200) {
+    throw new Error(`LINE is ${line.length} characters; the limit is 200.`);
+  }
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error("LINE must be a single line.");
+  }
 }
-if (LINE.length > 200) {
-  throw new Error(`LINE is ${LINE.length} characters; the limit is 200.`);
-}
-if (LINE.includes("\n") || LINE.includes("\r")) {
-  throw new Error("LINE must be a single line.");
-}
+
+validateLine(LINE);
 
 console.log(LINE);
 console.log(`Characters: ${LINE.length}`);
